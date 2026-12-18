@@ -46,9 +46,6 @@ Os wireframes definem de forma esquemática o layout de cada tela antes da codif
 
 ![Wireframe da tela Assistente IA referente aos RF04 e RF05](images/wireframe-04-assistente.png "Wireframe da tela Assistente IA - RF04 e RF05")
 
-### 3.3.1. Protótipo de alta fidelidade
-
-O visual do sistema segue o [protótipo de alta fidelidade do ContaClara](prototipo-alta-fidelidade.pdf), que mostra as cores, os cartões e o formato do assistente. Os valores exibidos no protótipo são fictícios.
 
 ---
 
