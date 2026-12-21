@@ -66,7 +66,22 @@ O controle é feito em anotações, planilhas, extratos e faturas separadas.
 - Publicação online (hospedagem); o sistema roda no computador de quem usa.
 - Moedas diferentes do real.
 
-## 3.3. Processos propostos (TO-BE)
+## 3.3. Arquitetura de processos
+
+A arquitetura de processos organiza o ContaClara em níveis, do mais geral ao mais detalhado.
+
+1. **Macroprocesso:** gestão das finanças pessoais.
+2. **Processos:**
+   - **Primários:** registro de receitas e despesas (Processo 3), acompanhamento dos gastos (Processo 7) e consulta ao assistente (Processo 8).
+   - **De suporte:** criação de conta e acesso (Processos 1 e 2), cadastro de categorias (Processo 4) e lançamentos recorrentes (Processo 5).
+   - **Gerenciais:** definição de metas (Processo 6) e análise dos resultados, feita nos gráficos e pelo assistente.
+3. **Subprocesso:** acompanhamento mensal dos gastos.
+4. **Atividade:** registrar uma compra parcelada.
+5. **Tarefas:** informar o valor total; informar o número de parcelas; escolher a categoria; informar a data; conferir as parcelas; salvar.
+
+Em resumo, a entrada são os dados financeiros do usuário (receitas, despesas, compras parceladas, recorrentes, metas e perguntas ao assistente), o processamento é a organização e a análise no aplicativo, e a saída são os gráficos, os totais, os avisos de meta e o acompanhamento das contas.
+
+## 3.4. Processos propostos (TO-BE)
 
 Os fluxos usam a notação BPMN, com uma raia para cada participante. Tarefas com ícone de pessoa são feitas pelo usuário, e as com engrenagem são feitas pelo sistema.
 
