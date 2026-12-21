@@ -2,8 +2,7 @@
 
 Pré-requisito: [Contexto](01-contexto.md)
 
-O planejamento organiza o desenvolvimento do ContaClara em cinco sprints, de 16/12/2026 a 28/02/2027. O trabalho é individual e começa em ritmo leve em dezembro, por causa das férias, e se intensifica em janeiro.
-
+O planejamento organiza o desenvolvimento do ContaClara em cinco sprints, de 16/12/2026 a 28/02/2027. O trabalho é individual.
 ## 2.1. Metodologia
 
 O projeto usa uma versão simplificada do Scrum, adaptada para uma pessoa só.
