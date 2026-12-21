@@ -63,7 +63,7 @@ As prioridades definem o que entra primeiro e o que pode sair se o prazo apertar
 
 | Risco | Probabilidade | Impacto | Como lidar |
 |---|---|---|---|
-| Escopo grande para o prazo, com a volta às aulas em 10/02 | Alta | Alto | Itens marcados como Importante e Desejável podem sair ou passar para a Sprint 4. O assistente de IA, que é o diferencial, fica como Essencial. |
+| Escopo grande para o prazo. | Alta | Alto | Itens marcados como Importante e Desejável podem sair ou passar para a Sprint 4. O assistente de IA, que é o diferencial, fica como Essencial. |
 | Aprender Flask, JavaScript com fetch e Chart.js ao mesmo tempo | Média | Médio | Estudar o básico de Python e Flask ainda na Sprint 0 e começar pelas telas mais simples. |
 | Limite gratuito ou custo da API de IA | Média | Médio | Escolher a API na Sprint 3 depois de conferir limite e preço, limitar o tamanho dos pedidos e guardar os pedidos no banco. |
 | A IA interpretar mal a pergunta | Alta | Médio | O sistema valida categoria, período e tipo de gráfico contra listas permitidas e avisa quando não puder atender. |
