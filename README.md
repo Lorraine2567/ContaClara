@@ -4,7 +4,6 @@
 
 `Projeto Pessoal`
 
-`Férias 2026/2027`
 
 O ContaClara é um aplicativo web de controle financeiro pessoal. Muitas pessoas anotam os gastos em cadernos, planilhas ou nem chegam a anotar, e assim fica difícil saber com o que o dinheiro está sendo gasto, quanto ainda falta pagar das compras parceladas e se o mês está dentro do planejado.
 
