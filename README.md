@@ -4,6 +4,7 @@
 
 `Projeto Pessoal`
 
+`Férias 2026/2027`
 
 O ContaClara é um aplicativo web de controle financeiro pessoal. Muitas pessoas anotam os gastos em cadernos, planilhas ou nem chegam a anotar, e assim fica difícil saber com o que o dinheiro está sendo gasto, quanto ainda falta pagar das compras parceladas e se o mês está dentro do planejado.
 
@@ -63,10 +64,10 @@ Assim que a primeira versão do sistema estiver disponível, esta seção será 
 
 | Sprint | Período | Entregas |
 |---|---|---|
-| Sprint 0 | 16/12/2026 a 03/01/2027 | Contexto, planejamento, modelagem, projeto da solução, protótipo e banco de dados |
-| Sprint 1 | 04/01 a 17/01/2027 | Ambiente, cadastro e login, categorias e lançamentos |
-| Sprint 2 | 18/01 a 31/01/2027 | Gráficos fixos, metas, compras parceladas, perfil e lançamentos recorrentes |
-| Sprint 3 | 01/02 a 14/02/2027 | Dashboards com o assistente de IA |
+| Sprint 0 | 16/12 a 24/12/2026 | Contexto, planejamento, modelagem, projeto da solução, protótipo e banco de dados |
+| Sprint 1 | 25/12/2026 a 10/01/2027 | Ambiente, cadastro e login, categorias e lançamentos |
+| Sprint 2 | 11/01 a 24/01/2027 | Gráficos fixos, metas, compras parceladas, perfil e lançamentos recorrentes |
+| Sprint 3 | 25/01 a 14/02/2027 | Dashboards com o assistente de IA |
 | Sprint 4 | 15/02 a 28/02/2027 | Testes, documentação final e publicação |
 
 # Código
