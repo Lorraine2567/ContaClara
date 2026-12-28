@@ -232,6 +232,7 @@ CREATE TABLE lancamento_recorrente (
   CONSTRAINT ck_recorrente_despesa       CHECK (
     tipo = 'Receita' OR (id_categoria IS NOT NULL AND classificacao IS NOT NULL)
   ),
+  CONSTRAINT uk_recorrente_usuario UNIQUE (id_recorrente, id_usuario),
   CONSTRAINT fk_recorrente_categoria FOREIGN KEY (id_categoria, id_usuario)
     REFERENCES categoria (id_categoria, id_usuario)
 );
@@ -245,7 +246,7 @@ CREATE TABLE lancamento (
   id_usuario      INT NOT NULL REFERENCES usuario (id_usuario) ON DELETE CASCADE,
   id_categoria    INT NULL,
   id_compra       INT NULL,
-  id_recorrente   INT NULL REFERENCES lancamento_recorrente (id_recorrente) ON DELETE SET NULL,
+  id_recorrente   INT NULL,
   tipo            VARCHAR(10) NOT NULL,
   classificacao   VARCHAR(10) NULL,
   descricao       VARCHAR(100) NOT NULL,
@@ -263,12 +264,18 @@ CREATE TABLE lancamento (
     OR (id_compra IS NOT NULL AND numero_parcela >= 1)
   ),
   CONSTRAINT uk_lancamento_parcela    UNIQUE (id_compra, numero_parcela),
-  CONSTRAINT uk_lancamento_recorrente UNIQUE (id_recorrente, data_lancamento),
   CONSTRAINT fk_lancamento_categoria FOREIGN KEY (id_categoria, id_usuario)
     REFERENCES categoria (id_categoria, id_usuario),
   CONSTRAINT fk_lancamento_compra FOREIGN KEY (id_compra, id_usuario)
-    REFERENCES compra_parcelada (id_compra, id_usuario) ON DELETE CASCADE
+    REFERENCES compra_parcelada (id_compra, id_usuario) ON DELETE CASCADE,
+  -- ao apagar o recorrente, só id_recorrente vira nulo (exige PostgreSQL 15 ou superior)
+  CONSTRAINT fk_lancamento_recorrente FOREIGN KEY (id_recorrente, id_usuario)
+    REFERENCES lancamento_recorrente (id_recorrente, id_usuario) ON DELETE SET NULL (id_recorrente)
 );
+
+-- Um recorrente só pode gerar um lançamento por mês (RN09)
+CREATE UNIQUE INDEX uk_lancamento_recorrente_mes
+  ON lancamento (id_recorrente, (EXTRACT(YEAR FROM data_lancamento)), (EXTRACT(MONTH FROM data_lancamento)));
 
 -- -----------------------------------------------------
 -- Tabela meta
@@ -338,8 +345,8 @@ CREATE INDEX ix_lancamento_categoria    ON lancamento (id_categoria);
 | RN05: um e-mail por conta | `uk_usuario_email`, que ignora maiúsculas e minúsculas |
 | RN06: senha com pelo menos 8 caracteres | Garantida pelo aplicativo; o banco guarda só o hash |
 | RN07: categoria sem nome repetido e que não é removida se estiver em uso | `uk_categoria_nome` e as chaves estrangeiras, que impedem apagar categoria usada |
-| RN08: cada usuário só vê os próprios dados | Chaves estrangeiras compostas (`id_categoria`, `id_usuario`) impedem usar categoria ou compra de outra pessoa; as consultas do aplicativo sempre filtram pelo usuário logado |
-| RN09: recorrente lançado uma vez por mês | `uk_lancamento_recorrente` |
+| RN08: cada usuário só vê os próprios dados | Chaves estrangeiras compostas com `id_usuario` impedem usar categoria, compra ou recorrente de outra pessoa; as consultas do aplicativo sempre filtram pelo usuário logado |
+| RN09: recorrente lançado uma vez por mês | `uk_lancamento_recorrente_mes`, que impede dois lançamentos do mesmo recorrente no mesmo mês, mesmo em dias diferentes |
 | RN10: dia do recorrente de 1 a 28 | `ck_recorrente_dia` |
 | RN11: só modelos do catálogo | `ck_dashboard_modelo` e `ck_pedido_modelo`; o limite de 24 meses é validado pelo aplicativo |
 | RN12: nome único por usuário nos dashboards salvos | `uk_dashboard_nome`, que ignora maiúsculas e minúsculas |
