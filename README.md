@@ -4,6 +4,7 @@
 
 `Projeto Pessoal`
 
+`Férias 2026/2027`
 
 O ContaClara é um aplicativo web de controle financeiro pessoal. Muitas pessoas anotam os gastos em cadernos, planilhas ou nem chegam a anotar, e assim fica difícil saber com o que o dinheiro está sendo gasto, quanto ainda falta pagar das compras parceladas e se o mês está dentro do planejado.
 
@@ -27,7 +28,7 @@ As imagens abaixo vêm do [protótipo de alta fidelidade](docs/prototipo-alta-fi
 
 * **Back-end:** Python com Flask
 * **Front-end:** HTML, CSS e JavaScript, com Chart.js para os gráficos
-* **Banco de dados:** PostgreSQL (psycopg2)
+* **Banco de dados:** PostgreSQL 15 ou superior (psycopg2)
 * **Inteligência artificial:** API de um modelo de linguagem (escolha na Sprint 3)
 * **Gestão e versionamento:** GitHub Projects, Git e GitHub
 
@@ -35,7 +36,7 @@ As imagens abaixo vêm do [protótipo de alta fidelidade](docs/prototipo-alta-fi
 
 ### Banco de dados (já disponível)
 
-Com o PostgreSQL instalado, crie o banco e rode os scripts:
+Com o PostgreSQL 15 ou superior instalado, crie o banco e rode os scripts:
 
 ```bash
 createdb contaclara
