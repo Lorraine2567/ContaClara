@@ -9,7 +9,7 @@ O ContaClara é um aplicativo web de controle financeiro pessoal. Muitas pessoas
 
 Cada pessoa cria a sua conta, com login e senha, e reúne em um só lugar as receitas, as despesas fixas e variáveis, as compras parceladas, os lançamentos que se repetem todo mês e as metas de gasto por categoria. Além dos gráficos fixos, o usuário monta dashboards com indicadores (KPIs), gráficos e tabela no assistente: escolhe um entre cinco modelos e os filtros, ou escreve o que quer ver e a IA converte o pedido em modelo e filtros. Os dashboards preferidos podem ser salvos. Todos os números vêm do banco de dados: a IA interpreta o pedido e escreve o resumo, mas não cria valores nem gera código.
 
-> **Situação do projeto:** a documentação, o protótipo e o banco de dados estão prontos (Sprint 0). O código da aplicação será desenvolvido a partir de 04/01/2027, conforme o planejamento abaixo.
+> **Situação do projeto:** a documentação, o protótipo e o banco de dados estão prontos (Sprint 0). O código da aplicação será desenvolvido a partir de 25/12/2026, conforme o planejamento abaixo.
 
 ## Prévia do protótipo
 
