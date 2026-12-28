@@ -8,22 +8,24 @@ O planejamento organiza o desenvolvimento do ContaClara em cinco sprints, de 16/
 
 O projeto usa uma versão simplificada do Scrum, adaptada para uma pessoa só.
 
-- **Sprints:** períodos de duas semanas, cada um com um objetivo e uma lista de histórias de usuário.
-- **Quadro:** GitHub Projects, com as colunas Backlog, A fazer, Em andamento e Feito.
-
+- **Sprints:** períodos de cerca de duas semanas, cada um com um objetivo e uma lista de histórias de usuário.
+- **Quadro:** GitHub Projects, com as colunas A fazer, Em andamento e Feito.
+- **Tarefas:** cada história de usuário vira uma issue no GitHub, com a sprint como milestone e uma etiqueta de prioridade.
+- **Definição de pronto:** uma tarefa só vai para Feito quando o código está no GitHub, as regras de negócio foram testadas, a documentação foi atualizada e não há dados reais nem chaves no repositório.
 
 ## 2.2. Cronograma das sprints
 
 | Sprint | Período | Objetivo | Entregas | Requisitos |
 |---|---|---|---|---|
-| Sprint 0 | 16/12/2026 a 03/01/2027 | Planejar o projeto | Contexto, planejamento, modelagem, projeto da solução, protótipo, script do banco com dados de exemplo e estudo básico de Python e Flask | Todos (documentação) |
-| Sprint 1 | 04/01 a 17/01/2027 | Base do sistema | Ambiente configurado, conexão com o banco, cadastro e login, categorias e lançamentos | RF01, RF02, RF08, RF10 |
-| Sprint 2 | 18/01 a 31/01/2027 | Painel e metas | Gráficos fixos, metas e avisos, compras parceladas, perfil e lançamentos recorrentes | RF03, RF06, RF07, RF09, RF11 |
-| Sprint 3 | 01/02 a 14/02/2027 | Assistente de IA | Dashboards por modelo e filtros, escolha da API de IA, pedido em texto, resumo escrito pela IA, aviso de pedido não atendido e dashboards salvos | RF04, RF05, RF12 |
-| Sprint 4 | 15/02 a 28/02/2027 | Testes e publicação | Execução do plano de testes, ajustes, README com prints e instruções, apresentação e divulgação | RNF01 a RNF05 |
+| Sprint 0 | 16/12 a 24/12/2026 | Planejar o projeto | Contexto, planejamento, modelagem, projeto da solução, protótipo, script do banco com dados de exemplo e estudo básico de Python e Flask | Todos (documentação) |
+| Sprint 1 | 25/12/2026 a 10/01/2027 | Base do sistema | Ambiente configurado, conexão com o banco, cadastro e login, categorias e lançamentos | RF01, RF02, RF08, RF10 |
+| Sprint 2 | 11/01 a 24/01/2027 | Painel e metas | Gráficos fixos, metas e avisos, compras parceladas, perfil e lançamentos recorrentes | RF03, RF06, RF07, RF09, RF11 |
+| Sprint 3 | 25/01 a 14/02/2027 | Assistente de IA | Dashboards por modelo e filtros, escolha da API de IA, pedido em texto, resumo escrito pela IA, aviso de pedido não atendido e dashboards salvos | RF04, RF05, RF12 |
+| Sprint 4 | 15/02 a 28/02/2027 | Testes e publicação | Execução do plano de testes, ajustes, README com prints e instruções, apresentação e divulgação | RNF01 a RNF06 |
 
 ## 2.3. Backlog priorizado
 
+As prioridades definem o que entra primeiro e o que pode sair se o prazo apertar. **Essencial** é o que faz o sistema funcionar, **Importante** melhora muito o uso e **Desejável** pode ficar para o fim.
 
 | Código | Requisito | Prioridade | Sprint |
 |---|---|---|---|
@@ -64,12 +66,12 @@ O projeto usa uma versão simplificada do Scrum, adaptada para uma pessoa só.
 
 | Risco | Probabilidade | Impacto | Como lidar |
 |---|---|---|---|
+| Escopo grande para o prazo | Alta | Alto | Itens Importantes e Desejáveis podem sair ou passar para a Sprint 4. O assistente de IA, que é o diferencial, fica como Essencial. |
 | Limite gratuito ou custo da API de IA | Média | Médio | Escolher a API na Sprint 3 depois de conferir limite e preço, limitar o tamanho dos pedidos e guardar os pedidos no banco. |
 | A IA interpretar mal o pedido | Alta | Médio | A IA só devolve modelo e filtros em JSON, que o sistema valida contra o catálogo; o usuário vê o que a IA entendeu, pode editar e, se não puder atender, recebe aviso com sugestão. |
 | O escopo da Sprint 3 crescer (5 modelos, IA e dashboards salvos) | Média | Médio | Implementar os modelos aos poucos, começando por Visão geral do mês e Foco em categoria; os outros três e os dashboards salvos (Desejável) podem ficar para o fim. |
 | Dados de um usuário aparecerem para outro | Baixa | Alto | Toda consulta filtra pelo usuário logado, o banco usa chaves compostas por usuário e há testes específicos. |
 | Chaves de API ou senhas irem para o GitHub | Média | Alto | Usar arquivo .env fora do repositório, manter o .env.example sem segredos e conferir antes de cada commit. |
-
 
 ## 2.6. Plano de testes
 
