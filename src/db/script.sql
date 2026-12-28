@@ -77,6 +77,7 @@ CREATE TABLE lancamento_recorrente (
   CONSTRAINT ck_recorrente_despesa       CHECK (
     tipo = 'Receita' OR (id_categoria IS NOT NULL AND classificacao IS NOT NULL)
   ),
+  CONSTRAINT uk_recorrente_usuario UNIQUE (id_recorrente, id_usuario),
   CONSTRAINT fk_recorrente_categoria FOREIGN KEY (id_categoria, id_usuario)
     REFERENCES categoria (id_categoria, id_usuario)
 );
@@ -90,7 +91,7 @@ CREATE TABLE lancamento (
   id_usuario      INT NOT NULL REFERENCES usuario (id_usuario) ON DELETE CASCADE,
   id_categoria    INT NULL,
   id_compra       INT NULL,
-  id_recorrente   INT NULL REFERENCES lancamento_recorrente (id_recorrente) ON DELETE SET NULL,
+  id_recorrente   INT NULL,
   tipo            VARCHAR(10) NOT NULL,
   classificacao   VARCHAR(10) NULL,
   descricao       VARCHAR(100) NOT NULL,
@@ -108,12 +109,18 @@ CREATE TABLE lancamento (
     OR (id_compra IS NOT NULL AND numero_parcela >= 1)
   ),
   CONSTRAINT uk_lancamento_parcela    UNIQUE (id_compra, numero_parcela),
-  CONSTRAINT uk_lancamento_recorrente UNIQUE (id_recorrente, data_lancamento),
   CONSTRAINT fk_lancamento_categoria FOREIGN KEY (id_categoria, id_usuario)
     REFERENCES categoria (id_categoria, id_usuario),
   CONSTRAINT fk_lancamento_compra FOREIGN KEY (id_compra, id_usuario)
-    REFERENCES compra_parcelada (id_compra, id_usuario) ON DELETE CASCADE
+    REFERENCES compra_parcelada (id_compra, id_usuario) ON DELETE CASCADE,
+  -- ao apagar o recorrente, só id_recorrente vira nulo (exige PostgreSQL 15 ou superior)
+  CONSTRAINT fk_lancamento_recorrente FOREIGN KEY (id_recorrente, id_usuario)
+    REFERENCES lancamento_recorrente (id_recorrente, id_usuario) ON DELETE SET NULL (id_recorrente)
 );
+
+-- Um recorrente só pode gerar um lançamento por mês (RN09)
+CREATE UNIQUE INDEX uk_lancamento_recorrente_mes
+  ON lancamento (id_recorrente, (EXTRACT(YEAR FROM data_lancamento)), (EXTRACT(MONTH FROM data_lancamento)));
 
 -- -----------------------------------------------------
 -- Tabela meta
