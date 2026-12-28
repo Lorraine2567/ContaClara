@@ -10,9 +10,7 @@ O projeto usa uma versão simplificada do Scrum, adaptada para uma pessoa só.
 
 - **Sprints:** períodos de duas semanas, cada um com um objetivo e uma lista de histórias de usuário.
 - **Quadro:** GitHub Projects, com as colunas Backlog, A fazer, Em andamento e Feito.
-- **Tarefas:** cada história de usuário vira uma issue no GitHub, com o código do requisito no título (por exemplo, "HU03 - Registrar receitas e despesas"), uma etiqueta de prioridade e a sprint como milestone.
-- **Versionamento:** commits pequenos, com mensagens que começam por `feat:`, `fix:` ou `docs:`.
-- **Definição de pronto:** uma tarefa só vai para Feito quando o código está no GitHub, as regras de negócio foram testadas, a tela segue o protótipo, a documentação foi atualizada e não há dados reais nem chaves no repositório.
+
 
 ## 2.2. Cronograma das sprints
 
@@ -26,7 +24,6 @@ O projeto usa uma versão simplificada do Scrum, adaptada para uma pessoa só.
 
 ## 2.3. Backlog priorizado
 
-As prioridades definem o que entra primeiro e o que pode sair se o prazo apertar. **Essencial** é o que faz o sistema funcionar, **Importante** melhora muito o uso e **Desejável** pode ficar para o fim. Se for preciso cortar, a ordem é: RF11, depois RF09 e, por último, RF07.
 
 | Código | Requisito | Prioridade | Sprint |
 |---|---|---|---|
@@ -67,14 +64,13 @@ As prioridades definem o que entra primeiro e o que pode sair se o prazo apertar
 
 | Risco | Probabilidade | Impacto | Como lidar |
 |---|---|---|---|
-| Escopo grande para o prazo, com a volta às aulas em 10/02 | Alta | Alto | Itens marcados como Importante e Desejável podem sair ou passar para a Sprint 4. O assistente de IA, que é o diferencial, fica como Essencial. |
-| Aprender Flask, JavaScript com fetch e Chart.js ao mesmo tempo | Média | Médio | Estudar o básico de Python e Flask ainda na Sprint 0 e começar pelas telas mais simples. |
+
 | Limite gratuito ou custo da API de IA | Média | Médio | Escolher a API na Sprint 3 depois de conferir limite e preço, limitar o tamanho dos pedidos e guardar os pedidos no banco. |
 | A IA interpretar mal o pedido | Alta | Médio | A IA só devolve modelo e filtros em JSON, que o sistema valida contra o catálogo; o usuário vê o que a IA entendeu, pode editar e, se não puder atender, recebe aviso com sugestão. |
 | O escopo da Sprint 3 crescer (5 modelos, IA e dashboards salvos) | Média | Médio | Implementar os modelos aos poucos, começando por Visão geral do mês e Foco em categoria; os outros três e os dashboards salvos (Desejável) podem ficar para o fim. |
 | Dados de um usuário aparecerem para outro | Baixa | Alto | Toda consulta filtra pelo usuário logado, o banco usa chaves compostas por usuário e há testes específicos. |
 | Chaves de API ou senhas irem para o GitHub | Média | Alto | Usar arquivo .env fora do repositório, manter o .env.example sem segredos e conferir antes de cada commit. |
-| Perder trabalho por falha no computador | Baixa | Médio | Commits pequenos e frequentes e push no fim de cada dia de trabalho. |
+
 
 ## 2.6. Plano de testes
 
