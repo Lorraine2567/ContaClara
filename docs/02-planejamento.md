@@ -64,7 +64,6 @@ O projeto usa uma versão simplificada do Scrum, adaptada para uma pessoa só.
 
 | Risco | Probabilidade | Impacto | Como lidar |
 |---|---|---|---|
-
 | Limite gratuito ou custo da API de IA | Média | Médio | Escolher a API na Sprint 3 depois de conferir limite e preço, limitar o tamanho dos pedidos e guardar os pedidos no banco. |
 | A IA interpretar mal o pedido | Alta | Médio | A IA só devolve modelo e filtros em JSON, que o sistema valida contra o catálogo; o usuário vê o que a IA entendeu, pode editar e, se não puder atender, recebe aviso com sugestão. |
 | O escopo da Sprint 3 crescer (5 modelos, IA e dashboards salvos) | Média | Médio | Implementar os modelos aos poucos, começando por Visão geral do mês e Foco em categoria; os outros três e os dashboards salvos (Desejável) podem ficar para o fim. |
