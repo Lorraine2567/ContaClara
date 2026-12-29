@@ -1,0 +1,32 @@
+import os
+
+from dotenv import load_dotenv
+from flask import Flask, jsonify
+
+from db.conexao import conectar
+
+load_dotenv()
+
+app = Flask(__name__)
+app.secret_key = os.getenv("FLASK_SECRET_KEY")
+
+
+@app.get("/api/saude")
+def saude():
+    """Rota de teste: confere se o sistema consegue falar com o banco."""
+    conexao = None
+    try:
+        conexao = conectar()
+        with conexao.cursor() as cursor:
+            cursor.execute("SELECT count(*) FROM usuario")
+            total = cursor.fetchone()[0]
+        return jsonify(status="ok", banco="conectado", usuarios=total)
+    except Exception as erro:
+        return jsonify(status="erro", mensagem=str(erro)), 500
+    finally:
+        if conexao is not None:
+            conexao.close()
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
