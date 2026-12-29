@@ -4,11 +4,13 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify
 
 from db.conexao import conectar
+from rotas.auth import auth
 
 load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
+app.register_blueprint(auth)
 
 
 @app.get("/api/saude")
