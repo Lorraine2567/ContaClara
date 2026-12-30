@@ -1,8 +1,9 @@
 import re
+from functools import wraps
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, session
 from psycopg2 import errors
-from werkzeug.security import generate_password_hash
+from werkzeug.security import check_password_hash, generate_password_hash
 
 from db.conexao import conectar
 
@@ -18,6 +19,18 @@ CATEGORIAS_PADRAO = ["Moradia", "Alimentação", "Transporte", "Lazer", "Compras
 def erro(mensagem, codigo=400):
     """Monta a resposta padrão de erro."""
     return jsonify(status="erro", mensagem=mensagem), codigo
+
+
+def login_obrigatorio(funcao):
+    """Protege uma rota: só deixa passar quem está logado."""
+
+    @wraps(funcao)
+    def protegida(*args, **kwargs):
+        if "id_usuario" not in session:
+            return erro("Faça login para continuar.", 401)
+        return funcao(*args, **kwargs)
+
+    return protegida
 
 
 @auth.post("/api/cadastro")
@@ -70,3 +83,53 @@ def cadastro():
     finally:
         if conexao is not None:
             conexao.close()
+
+
+@auth.post("/api/login")
+def login():
+    dados = request.get_json(silent=True) or {}
+
+    email = dados.get("email")
+    senha = dados.get("senha")
+    email = email.strip() if isinstance(email, str) else ""
+
+    if not email or not isinstance(senha, str) or not senha:
+        return erro("Informe e-mail e senha.")
+
+    conexao = None
+    try:
+        conexao = conectar()
+        with conexao.cursor() as cursor:
+            cursor.execute(
+                "SELECT id_usuario, nome, senha_hash FROM usuario "
+                "WHERE lower(email) = lower(%s)",
+                (email,),
+            )
+            usuario = cursor.fetchone()
+    except Exception:
+        return erro("Não foi possível entrar agora.", 500)
+    finally:
+        if conexao is not None:
+            conexao.close()
+
+    # A mesma mensagem para e-mail inexistente e senha errada,
+    # para não revelar quais e-mails têm conta.
+    if usuario is None or not check_password_hash(usuario[2], senha):
+        return erro("E-mail ou senha incorretos.", 401)
+
+    session.clear()
+    session["id_usuario"] = usuario[0]
+    session["nome"] = usuario[1]
+    return jsonify(status="ok", mensagem="Login feito.", nome=usuario[1])
+
+
+@auth.post("/api/logout")
+def logout():
+    session.clear()
+    return jsonify(status="ok", mensagem="Sessão encerrada.")
+
+
+@auth.get("/api/perfil")
+@login_obrigatorio
+def perfil():
+    return jsonify(status="ok", id_usuario=session["id_usuario"], nome=session["nome"])
