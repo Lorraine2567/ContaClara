@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify
+from flask import Flask, jsonify, redirect, session
 
 from db.conexao import conectar
 from rotas.auth import auth
@@ -11,6 +11,27 @@ load_dotenv()
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 app.register_blueprint(auth)
+
+
+@app.get("/")
+def inicio():
+    """Quem está logado vai para o painel; os outros, para o login."""
+    return redirect("/painel" if "id_usuario" in session else "/login")
+
+
+@app.get("/login")
+def pagina_login():
+    return app.send_static_file("login.html")
+
+
+@app.get("/cadastro")
+def pagina_cadastro():
+    return app.send_static_file("cadastro.html")
+
+
+@app.get("/painel")
+def pagina_painel():
+    return app.send_static_file("painel.html")
 
 
 @app.get("/api/saude")
