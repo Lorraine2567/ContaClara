@@ -5,12 +5,16 @@ from flask import Flask, jsonify, redirect, session
 
 from db.conexao import conectar
 from rotas.auth import auth
+from rotas.categorias import categorias
+from rotas.lancamentos import lancamentos
 
 load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 app.register_blueprint(auth)
+app.register_blueprint(categorias)
+app.register_blueprint(lancamentos)
 
 
 @app.get("/")
